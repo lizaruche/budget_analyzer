@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "financial-snapshot.schema.json",
+  "type": "object",
+  "required": ["schemaVersion", "asOfDate", "timeZone", "accountsComplete", "accounts", "obligations", "monthlyHistory", "creditAccounts"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "asOfDate": { "type": "string", "format": "date" },
+    "timeZone": { "type": "string" },
+    "accountsComplete": { "type": "boolean" },
+    "accounts": { "type": "array", "items": { "$ref": "#/$defs/account" } },
+    "obligations": { "type": "array", "items": { "$ref": "#/$defs/obligation" } },
+    "monthlyHistory": { "type": "array", "items": { "$ref": "#/$defs/month" } },
+    "creditAccounts": { "type": "array", "items": { "$ref": "#/$defs/credit" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "money": { "type": "string", "pattern": "^-?[0-9]+$" },
+    "schedule": {
+      "type": "object",
+      "required": ["frequency", "startDate"],
+      "properties": {
+        "frequency": { "enum": ["once", "monthly", "yearly"] },
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+    "account": {
+      "type": "object",
+      "required": ["id", "kind", "amountKopecks", "asOfDate", "confirmed", "minimumBalanceKopecks", "reservedKopecks"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["debit", "credit", "savings", "cash"] },
+        "amountKopecks": { "$ref": "#/$defs/money" },
+        "asOfDate": { "type": "string", "format": "date" },
+        "confirmed": { "type": "boolean" },
+        "minimumBalanceKopecks": { "$ref": "#/$defs/money" },
+        "reservedKopecks": { "$ref": "#/$defs/money" }
+      },
+      "additionalProperties": false
+    },
+    "obligation": {
+      "type": "object",
+      "required": ["id", "accountId", "name", "direction", "amountKopecks", "schedule", "certainty"],
+      "properties": {
+        "id": { "type": "string" },
+        "accountId": { "type": "string" },
+        "name": { "type": "string" },
+        "direction": { "enum": ["payment", "income"] },
+        "amountKopecks": { "$ref": "#/$defs/money" },
+        "schedule": { "$ref": "#/$defs/schedule" },
+        "certainty": { "enum": ["confirmed", "assumed"] }
+      },
+      "additionalProperties": false
+    },
+    "month": {
+      "type": "object",
+      "required": ["month", "incomeKopecks", "essentialExpensesKopecks", "discretionaryExpensesKopecks", "obligationPaymentsKopecks", "reserveContributionsKopecks"],
+      "properties": {
+        "month": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "incomeKopecks": { "$ref": "#/$defs/money" },
+        "essentialExpensesKopecks": { "$ref": "#/$defs/money" },
+        "discretionaryExpensesKopecks": { "$ref": "#/$defs/money" },
+        "obligationPaymentsKopecks": { "$ref": "#/$defs/money" },
+        "reserveContributionsKopecks": { "$ref": "#/$defs/money" }
+      },
+      "additionalProperties": false
+    },
+    "credit": {
+      "type": "object",
+      "required": ["accountId", "limitKopecks", "debtKopecks", "minimumPaymentKopecks", "feeKopecks", "confirmed"],
+      "properties": {
+        "accountId": { "type": "string" },
+        "limitKopecks": { "$ref": "#/$defs/money" },
+        "debtKopecks": { "$ref": "#/$defs/money" },
+        "gracePeriodEnd": { "type": "string", "format": "date" },
+        "minimumPaymentKopecks": { "$ref": "#/$defs/money" },
+        "interestRateBasisPoints": { "$ref": "#/$defs/money" },
+        "feeKopecks": { "$ref": "#/$defs/money" },
+        "confirmed": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

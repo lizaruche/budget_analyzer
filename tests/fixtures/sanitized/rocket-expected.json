@@ -1,0 +1,31 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "bank": "rocket",
+    "accountNumber": "40817000000000000000",
+    "bookedDate": "2026-12-02",
+    "bookedTime": "17:53:00",
+    "timeZone": "Europe/Moscow",
+    "amountKopecks": "-200000",
+    "description": "ПЛАТЕЖ АВТОРИЗАЦИЯ №12902003148,02.12.2026 17:53,2200********0000, 2000RUR,PERM,MCC 5812,1\\RU\\PERM\\TEST SHOP\\ 1\\",
+    "bankOperationId": "73526429103",
+    "authorizationCode": "12902003148",
+    "parserVersion": "rocket-1",
+    "sourcePage": 1,
+    "mcc": "5812",
+    "merchant": "TEST SHOP"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "bank": "rocket",
+    "accountNumber": "40817000000000000000",
+    "bookedDate": "2026-12-01",
+    "bookedTime": "08:03:00",
+    "timeZone": "Europe/Moscow",
+    "amountKopecks": "500000",
+    "description": "ЗАЧИСЛЕНИЕ ПЕРЕВОДА ДЕНЕЖНЫХ СРЕДСТВ/СБП/2026-12-01 08:03:27/TEST СЧЕТ КОРРЕСПОНДЕНТА 30233 810 3 0000 0000000",
+    "bankOperationId": "73518022532",
+    "parserVersion": "rocket-1",
+    "sourcePage": 2
+  }
+]

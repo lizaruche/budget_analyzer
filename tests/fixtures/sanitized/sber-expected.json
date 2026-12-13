@@ -1,0 +1,32 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "bank": "sber",
+    "accountNumber": "40817000000000000000",
+    "bookedDate": "2026-12-12",
+    "bookedTime": "07:00:00",
+    "timeZone": "Europe/Moscow",
+    "amountKopecks": "-200000",
+    "description": "Покупка. Операция по карте ****0000 продолжение описания",
+    "authorizationCode": "123456",
+    "balanceAfterKopecks": "400000",
+    "parserVersion": "sber-1",
+    "sourcePage": 1,
+    "category": "Оплата товаров и услуг"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "bank": "sber",
+    "accountNumber": "40817000000000000000",
+    "bookedDate": "2026-11-14",
+    "bookedTime": "10:00:00",
+    "timeZone": "Europe/Moscow",
+    "amountKopecks": "500000",
+    "description": "Заработная плата. Операция по карте ****0000",
+    "authorizationCode": "654321",
+    "balanceAfterKopecks": "600000",
+    "parserVersion": "sber-1",
+    "sourcePage": 2,
+    "category": "Прочие операции"
+  }
+]

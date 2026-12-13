@@ -1,0 +1,46 @@
+{
+  "id": "purchase-insufficient-data",
+  "description": "Неполный перечень счетов запрещает положительное заключение",
+  "snapshot": {
+    "schemaVersion": "1.0.0",
+    "asOfDate": "2026-12-13",
+    "timeZone": "Asia/Yekaterinburg",
+    "accountsComplete": false,
+    "accounts": [],
+    "obligations": [],
+    "monthlyHistory": [],
+    "creditAccounts": []
+  },
+  "scenario": {
+    "kind": "purchase",
+    "id": "purchase-1",
+    "name": "Обезличенная покупка",
+    "amountKopecks": "12000000",
+    "purchaseDate": "2026-12-15",
+    "paymentMethods": ["own-funds"],
+    "allowLifestyleChanges": false
+  },
+  "expected": {
+    "schemaVersion": "1.0.0",
+    "algorithmVersion": "affordability-1",
+    "createdAt": "2026-12-13T00:00:00Z",
+    "status": "insufficient-data",
+    "scenario": {
+      "kind": "purchase",
+      "id": "purchase-1",
+      "name": "Обезличенная покупка",
+      "amountKopecks": "12000000",
+      "purchaseDate": "2026-12-15",
+      "paymentMethods": ["own-funds"],
+      "allowLifestyleChanges": false
+    },
+    "reasons": [
+      { "code": "ACCOUNTS_INCOMPLETE", "text": "Подтвердите полноту списка счетов", "sourceIds": [] },
+      { "code": "INSUFFICIENT_HISTORY", "text": "Добавьте три полных месяца истории или подтвердите оценки", "sourceIds": [] }
+    ],
+    "alternatives": [],
+    "metrics": [],
+    "assumptions": [],
+    "dataIssues": ["ACCOUNTS_INCOMPLETE", "INSUFFICIENT_HISTORY"]
+  }
+}

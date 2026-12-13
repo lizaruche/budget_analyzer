@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis-result.schema.json",
+  "type": "object",
+  "required": ["schemaVersion", "algorithmVersion", "createdAt", "status", "scenario", "reasons", "alternatives", "metrics", "assumptions", "dataIssues"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "algorithmVersion": { "type": "string" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["yes", "no", "insufficient-data"] },
+    "scenario": { "$ref": "scenario.schema.json" },
+    "reasons": { "type": "array", "items": { "$ref": "#/$defs/reason" } },
+    "plan": { "$ref": "#/$defs/plan" },
+    "alternatives": { "type": "array", "items": { "$ref": "#/$defs/plan" } },
+    "metrics": { "type": "array", "items": { "$ref": "#/$defs/metric" } },
+    "assumptions": { "type": "array", "items": { "$ref": "#/$defs/assumption" } },
+    "dataIssues": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "money": { "type": "string", "pattern": "^-?[0-9]+$" },
+    "reason": {
+      "type": "object",
+      "required": ["code", "text", "sourceIds"],
+      "properties": {
+        "code": { "type": "string" },
+        "text": { "type": "string" },
+        "amountKopecks": { "$ref": "#/$defs/money" },
+        "date": { "type": "string", "format": "date" },
+        "sourceIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "payment": {
+      "type": "object",
+      "required": ["date", "amountKopecks", "accountId", "purpose"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "amountKopecks": { "$ref": "#/$defs/money" },
+        "accountId": { "type": "string" },
+        "purpose": { "enum": ["purchase", "credit-repayment", "saving", "mortgage"] }
+      },
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "required": ["kind", "payments"],
+      "properties": {
+        "kind": { "enum": ["own-funds", "credit-card", "saving", "mortgage"] },
+        "payments": { "type": "array", "items": { "$ref": "#/$defs/payment" } },
+        "maximumAmountKopecks": { "$ref": "#/$defs/money" },
+        "sustainablePaymentKopecks": { "$ref": "#/$defs/money" },
+        "monthlyGapKopecks": { "$ref": "#/$defs/money" }
+      },
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "required": ["key", "valueKopecks", "sourceIds"],
+      "properties": {
+        "key": { "type": "string" },
+        "valueKopecks": { "$ref": "#/$defs/money" },
+        "sourceIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "assumption": {
+      "type": "object",
+      "required": ["id", "text", "sourceIds"],
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" },
+        "sourceIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

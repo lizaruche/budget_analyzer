@@ -1,0 +1,213 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`трассировка результатов анализа > да: содержит план, метрики и источники 1`] = `
+{
+  "algorithmVersion": "affordability-1",
+  "alternatives": [],
+  "assumptions": [
+    {
+      "id": "CONSERVATIVE_BASELINE",
+      "sourceIds": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+      ],
+      "text": "Доход — 25-й процентиль, расходы и резервы — 75-й процентиль полных месяцев",
+    },
+    {
+      "id": "FLEXIBLE_EXPENSES_DAILY",
+      "sourceIds": [],
+      "text": "При отсутствии календарного профиля гибкие расходы распределены равномерно по дням месяца",
+    },
+  ],
+  "createdAt": "2026-01-01T00:00:00Z",
+  "dataIssues": [],
+  "metrics": [
+    {
+      "key": "balance:account-1",
+      "sourceIds": [
+        "account-1",
+      ],
+      "valueKopecks": "20000000",
+    },
+    {
+      "key": "historicalFreeCashFlow",
+      "sourceIds": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+      ],
+      "valueKopecks": "0",
+    },
+  ],
+  "plan": {
+    "kind": "own-funds",
+    "payments": [
+      {
+        "accountId": "account-1",
+        "amountKopecks": "12000000",
+        "date": "2026-01-15",
+        "purpose": "purchase",
+      },
+    ],
+  },
+  "reasons": [
+    {
+      "code": "PURCHASE_AFFORDABLE",
+      "sourceIds": [
+        "account-1",
+      ],
+      "text": "После покупки сохраняются обязательства, расходы и минимальные остатки",
+    },
+  ],
+  "scenario": {
+    "allowLifestyleChanges": false,
+    "amountKopecks": "12000000",
+    "id": "purchase-1",
+    "kind": "purchase",
+    "name": "Тестовая покупка",
+    "paymentMethods": [
+      "own-funds",
+    ],
+    "purchaseDate": "2026-01-15",
+  },
+  "schemaVersion": "1.0.0",
+  "status": "yes",
+}
+`;
+
+exports[`трассировка результатов анализа > недостаточно данных: перечисляет пробелы 1`] = `
+{
+  "algorithmVersion": "affordability-1",
+  "alternatives": [],
+  "assumptions": [],
+  "createdAt": "2026-01-01T00:00:00Z",
+  "dataIssues": [
+    "ACCOUNTS_INCOMPLETE",
+    "INSUFFICIENT_HISTORY",
+  ],
+  "metrics": [],
+  "reasons": [
+    {
+      "code": "ACCOUNTS_INCOMPLETE",
+      "sourceIds": [],
+      "text": "Подтвердите полноту списка счетов",
+    },
+    {
+      "code": "INSUFFICIENT_HISTORY",
+      "sourceIds": [],
+      "text": "Добавьте три полных месяца истории или подтвердите оценки",
+    },
+  ],
+  "scenario": {
+    "allowLifestyleChanges": false,
+    "amountKopecks": "12000000",
+    "id": "purchase-1",
+    "kind": "purchase",
+    "name": "Тестовая покупка",
+    "paymentMethods": [
+      "own-funds",
+    ],
+    "purchaseDate": "2026-01-15",
+  },
+  "schemaVersion": "1.0.0",
+  "status": "insufficient-data",
+}
+`;
+
+exports[`трассировка результатов анализа > нет: содержит причину, альтернативу и источники сумм 1`] = `
+{
+  "algorithmVersion": "affordability-1",
+  "alternatives": [
+    {
+      "kind": "own-funds",
+      "maximumAmountKopecks": "150000",
+      "payments": [
+        {
+          "accountId": "account-1",
+          "amountKopecks": "150000",
+          "date": "2026-01-15",
+          "purpose": "purchase",
+        },
+      ],
+    },
+  ],
+  "assumptions": [
+    {
+      "id": "CONSERVATIVE_BASELINE",
+      "sourceIds": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+      ],
+      "text": "Доход — 25-й процентиль, расходы и резервы — 75-й процентиль полных месяцев",
+    },
+    {
+      "id": "FLEXIBLE_EXPENSES_DAILY",
+      "sourceIds": [],
+      "text": "При отсутствии календарного профиля гибкие расходы распределены равномерно по дням месяца",
+    },
+  ],
+  "createdAt": "2026-01-01T00:00:00Z",
+  "dataIssues": [],
+  "metrics": [
+    {
+      "key": "balance:account-1",
+      "sourceIds": [
+        "account-1",
+      ],
+      "valueKopecks": "200000",
+    },
+    {
+      "key": "maximumAffordable:account-1",
+      "sourceIds": [
+        "account-1",
+      ],
+      "valueKopecks": "150000",
+    },
+    {
+      "key": "historicalFreeCashFlow",
+      "sourceIds": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+      ],
+      "valueKopecks": "0",
+    },
+  ],
+  "reasons": [
+    {
+      "amountKopecks": "50000",
+      "code": "CASH_FLOW_DEFICIT",
+      "date": "2026-01-15",
+      "sourceIds": [
+        "account-1",
+      ],
+      "text": "После покупки прогноз показывает дефицит",
+    },
+    {
+      "amountKopecks": "0",
+      "code": "NEGATIVE_FREE_CASH_FLOW",
+      "sourceIds": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+      ],
+      "text": "Свободный денежный поток не позволяет накопить без изменений",
+    },
+  ],
+  "scenario": {
+    "allowLifestyleChanges": false,
+    "amountKopecks": "200000",
+    "id": "purchase-1",
+    "kind": "purchase",
+    "name": "Тестовая покупка",
+    "paymentMethods": [
+      "own-funds",
+    ],
+    "purchaseDate": "2026-01-15",
+  },
+  "schemaVersion": "1.0.0",
+  "status": "no",
+}
+`;

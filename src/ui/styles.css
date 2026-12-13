@@ -1,0 +1,57 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #182520;
+  background: #f3f6f4;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+.app-shell { width: min(100% - 32px, 960px); margin: 0 auto; padding: 48px 0; }
+.eyebrow { color: #39705e; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 12px; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.05; }
+h2 { margin-bottom: 8px; }
+.app-header { margin-bottom: 40px; max-width: 720px; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.card { padding: 24px; border: 1px solid #d9e2dc; border-radius: 18px; background: #fff; box-shadow: 0 8px 30px #173f350a; }
+.file-picker { display: grid; place-items: center; min-height: 120px; padding: 24px; border: 2px dashed #78a08f; border-radius: 18px; color: #173f35; font-weight: 700; cursor: pointer; background: #eaf1ed; }
+.file-picker input { width: 100%; margin-top: 16px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+button { min-height: 44px; padding: 10px 16px; border: 1px solid #b9c8c0; border-radius: 10px; background: #fff; color: #173f35; cursor: pointer; }
+button.primary { border-color: #173f35; background: #173f35; color: #fff; }
+button:disabled { cursor: wait; opacity: 0.55; }
+.alert { padding: 14px 16px; border-radius: 12px; }
+.alert.error { background: #fbe9e7; color: #8b251b; }
+.alert.success { background: #e1f1e8; color: #185b3d; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.metrics span { padding: 12px; border-radius: 10px; background: #f0f4f1; }
+.metrics strong { display: block; margin-top: 4px; font-size: 1.5rem; }
+.checks { margin: 0; padding-left: 20px; }
+.checkbox { display: flex; align-items: flex-start; gap: 10px; }
+.checkbox input { width: 20px; height: 20px; }
+.conflict { display: grid; gap: 10px; padding: 16px; border-radius: 12px; background: #fff5df; }
+.conflict select { min-height: 44px; }
+.operation-list { display: grid; gap: 8px; }
+.operation { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #dbe3de; }
+.operation p { margin: 6px 0 0; color: #5a6c63; font-size: 0.9rem; }
+.operation-actions { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 8px; }
+.storage-status { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding: 12px 16px; border-radius: 12px; font-size: 0.9rem; }
+.storage-status.success { background: #e1f1e8; color: #185b3d; }
+.storage-status.warning { background: #fff0d6; color: #71430b; }
+.update-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding: 12px 16px; border-radius: 12px; background: #e0e8f5; color: #233e67; }
+.tabs { display: flex; gap: 8px; margin-bottom: 28px; overflow-x: auto; }
+.tabs button[aria-current="page"] { background: #173f35; color: #fff; }
+form label { display: grid; gap: 6px; font-weight: 600; }
+form input, form select { min-height: 44px; padding: 8px 12px; border: 1px solid #b9c8c0; border-radius: 8px; background: #fff; }
+.query-box { display: grid; gap: 12px; padding: 20px; border-radius: 18px; background: #e8efeb; }
+.query-box textarea { width: 100%; padding: 14px; border: 1px solid #b9c8c0; border-radius: 12px; resize: vertical; }
+.result.yes { border-color: #71a58a; }
+.result.no { border-color: #d6978e; }
+@media (max-width: 640px) {
+  .app-shell { padding: 28px 0; }
+  .card { padding: 18px; }
+  .operation { flex-direction: column; }
+  .operation-actions { align-items: flex-start; }
+}
