@@ -35,7 +35,7 @@ export interface PageRegions {
 
 export type StatementTemplate = 'sber' | 'rocket';
 
-export async function extractPdf(data: Uint8Array, standardFontDataUrl = '/pdfjs-standard-fonts/'): Promise<PdfLayout> {
+export async function extractPdf(data: Uint8Array, standardFontDataUrl = `${import.meta.env?.BASE_URL ?? '/'}pdfjs-standard-fonts/`): Promise<PdfLayout> {
   const loadingTask = getDocument({ data: Uint8Array.from(data), standardFontDataUrl });
   const document = await loadingTask.promise;
   const pages: PdfPageLayout[] = [];
