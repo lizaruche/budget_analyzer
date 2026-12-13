@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -73,8 +73,10 @@ describe('RocketPDFParser', () => {
   });
 
   it('локально сверяет исходную 18-страничную выписку с pdftotext', async () => {
-    const statement = parseRocketStatement(await extractPdf(readFileSync(join(process.cwd(), 'Документ.pdf')), pathToFileURL(`${process.cwd()}/node_modules/pdfjs-dist/standard_fonts/`).href));
-    const text = execFileSync('pdftotext', ['-layout', join(process.cwd(), 'Документ.pdf'), '-'], { encoding: 'utf8' });
+    const path = join(process.cwd(), 'Документ.pdf');
+    if (!existsSync(path)) return;
+    const statement = parseRocketStatement(await extractPdf(readFileSync(path), pathToFileURL(`${process.cwd()}/node_modules/pdfjs-dist/standard_fonts/`).href));
+    const text = execFileSync('pdftotext', ['-layout', path, '-'], { encoding: 'utf8' });
     const independentCount = (text.match(/^\s*\d{2}:\d{2}\s+\d{11}\s+/gm) ?? []).length;
     expect(statement.operations).toHaveLength(independentCount);
     const credit = statement.operations.reduce((sum, operation) => sum + (BigInt(operation.amountKopecks) > 0n ? BigInt(operation.amountKopecks) : 0n), 0n);

@@ -17,6 +17,7 @@ async function confirmImport(page: Page) {
 }
 
 test('новый, повторный и изменённый импорт, конфликт и источники', async ({ page }) => {
+  test.skip(!readdirSync(process.cwd()).some((entry) => entry.endsWith('.pdf') && entry.includes('дебетовой')), 'Локальная выписка Сбербанка недоступна');
   await page.goto('/');
   await page.getByRole('button', { name: 'Импорт', exact: true }).click();
   const file = sberFile();
